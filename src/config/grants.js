@@ -1,0 +1,51 @@
+export const grants = [
+  {
+    id: 'personal',
+    name: 'Personal',
+    description: 'For eligible personal development and essential support needs under programme terms.',
+    grantLimit: 'KSh 10,000 - 20,000',
+    activationFee: 200,
+    pochiContribution: 200,
+  },
+  {
+    id: 'startup-loan',
+    name: 'Startup Loan',
+    description: 'For applicants planning to start a small business or launch a new income-generating idea.',
+    grantLimit: 'KSh 20,000 - 25,000',
+    activationFee: 200,
+    pochiContribution: 200,
+  },
+  {
+    id: 'education',
+    name: 'Education',
+    description: 'For education-related support, learning expenses and approved study needs.',
+    grantLimit: 'KSh 25,000 - 35,000',
+    activationFee: 250,
+    pochiContribution: 200,
+  },
+  {
+    id: 'skills-training',
+    name: 'Skills Training',
+    description: 'For practical, technical and digital skills development or vocational training.',
+    grantLimit: 'KSh 35,000 - 40,000',
+    activationFee: 300,
+    pochiContribution: 250,
+  },
+  {
+    id: 'business',
+    name: 'Business',
+    description: 'For existing businesses seeking working capital, equipment or responsible expansion.',
+    grantLimit: 'Up to KSh 50,000',
+    activationFee: 400,
+    pochiContribution: 300,
+  },
+  
+  {
+    id: 'emergency',
+    name: 'Emergency',
+    description: 'For urgent, exceptional needs assessed under the programme eligibility criteria.',
+    grantLimit: 'Up to KSh 40,000',
+    activationFee: 350,
+    pochiContribution: 250,
+  },
+];
