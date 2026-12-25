@@ -207,7 +207,7 @@ Deno.serve(async (req) => {
     }
 
     const { data: previousPayments, error: previousPaymentsError } = await admin
-      .from("nyota_payment_transactions")
+      .from("payment_transactions")
       .select("payment_type, status")
       .eq("user_id", userId)
       .eq("application_id", applicationId)
@@ -260,7 +260,7 @@ Deno.serve(async (req) => {
     console.log("NYOTA payment stage:", stage);
 
     const { data: transaction, error: insertError } = await admin
-      .from("nyota_payment_transactions")
+      .from("payment_transactions")
       .insert({
         user_id: userId,
         application_id: applicationId,
@@ -329,7 +329,7 @@ Deno.serve(async (req) => {
       stage = "hashpay_network_error";
 
       const { error: updateError } = await admin
-        .from("nyota_payment_transactions")
+        .from("payment_transactions")
         .update({
           status: "unknown",
           failure_reason:
@@ -417,7 +417,7 @@ Deno.serve(async (req) => {
       });
 
       const { error: updateError } = await admin
-        .from("nyota_payment_transactions")
+        .from("payment_transactions")
         .update({
           status: "failed",
           provider_response: {
@@ -453,7 +453,7 @@ Deno.serve(async (req) => {
     console.log("NYOTA payment stage:", stage);
 
     const { error: updateError } = await admin
-      .from("nyota_payment_transactions")
+      .from("payment_transactions")
       .update({
         checkout_id: checkoutId,
         merchant_request_id:

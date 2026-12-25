@@ -90,7 +90,7 @@ export default function App() {
     try {
       const [{ data: apps, error: appError }, { data: txs, error: txError }] = await Promise.all([
         supabase.from('nyota_applications').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(1),
-        supabase.from('nyota_payment_transactions').select('*').eq('user_id', userId).order('created_at', { ascending: false })
+        supabase.from('payment_transactions').select('*').eq('user_id', userId).order('created_at', { ascending: false })
       ]);
       if (appError) throw appError;
       if (txError) throw txError;

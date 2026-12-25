@@ -100,7 +100,7 @@ Deno.serve(async (req) => {
 
     // Only find transactions belonging to the signed-in user.
     const { data: tx, error: lookupError } = await admin
-      .from("nyota_payment_transactions")
+      .from("payment_transactions")
       .select("id, user_id, checkout_id, status, provider_status_response, client_reference")
       .eq("user_id", authData.user.id)
       .eq("checkout_id", checkoutId)
@@ -228,7 +228,7 @@ Deno.serve(async (req) => {
     }
 
     const { error: updateError } = await admin
-      .from("nyota_payment_transactions")
+      .from("payment_transactions")
       .update({
         status: finalStatus,
         provider_status_response: provider,

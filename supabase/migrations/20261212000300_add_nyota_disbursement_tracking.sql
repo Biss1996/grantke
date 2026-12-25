@@ -5,7 +5,7 @@ ALTER TABLE public.nyota_applications
   ADD COLUMN IF NOT EXISTS admin_notes TEXT,
   ADD COLUMN IF NOT EXISTS payout_reference TEXT,
   ADD COLUMN IF NOT EXISTS disbursed_at TIMESTAMPTZ;
-ALTER TABLE public.nyota_payment_transactions
+ALTER TABLE public.payment_transactions
   ADD COLUMN IF NOT EXISTS application_id UUID REFERENCES public.nyota_applications(id) ON DELETE SET NULL;
 CREATE INDEX IF NOT EXISTS idx_nyota_applications_disbursement ON public.nyota_applications(scheduled_disbursement_at);
-CREATE INDEX IF NOT EXISTS idx_nyota_transactions_application ON public.nyota_payment_transactions(application_id);
+CREATE INDEX IF NOT EXISTS idx_nyota_transactions_application ON public.payment_transactions(application_id);
